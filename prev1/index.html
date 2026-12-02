@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>afterrock / VI · Checklist (prev1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--bg:#FBF8F6;--ink:#151116;--mut:#6E646B;--pk:#E5306B;--ln:#E7DFE3;--ln2:#F2ECEE;--bd:#D3C8CE;--tx2:#3A3238;--ok:#0E7470;--bad:#A3261E}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+a{color:inherit}a:hover{color:var(--pk)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:16px 40px;border-bottom:1px solid var(--ln)}
+.brand{font-weight:800;font-size:22px;letter-spacing:.02em}.brand span{color:var(--pk)}
+.nav{display:flex;gap:8px;flex:1;flex-wrap:wrap}
+.nav a,.nav span{padding:10px 16px;border-radius:999px;font-size:14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav .on{background:var(--ink);color:var(--bg);font-weight:700}
+.nav .off{color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ver,.st{font-size:12px;color:var(--mut)}
+.st.err{color:var(--bad)}
+.lang{display:inline-flex;border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:#fff;min-height:44px;min-width:44px;padding:0 12px;font-size:13px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--bd);border-radius:999px;background:#fff;font:500 14px Archivo,system-ui,sans-serif}
+.btn.pri{background:var(--pk);border-color:var(--pk);color:#fff;font-weight:700}
+.btn.dashed{border-style:dashed;border-color:#A89CA4;background:transparent}
+.btn[disabled]{opacity:.55;cursor:default}
+.wrap{max-width:960px;margin:0 auto;padding:28px 40px 96px;display:flex;flex-direction:column;gap:24px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+h1{margin:0;font-weight:800;font-size:28px}
+.sub{font-size:12px;color:var(--mut)}
+.prog{display:flex;flex-direction:column;gap:6px;width:260px;max-width:100%}
+.prog .l{display:flex;justify-content:space-between;font-size:13px}
+.bar{height:6px;border-radius:3px;background:var(--ln);overflow:hidden}.bar i{display:block;height:100%;background:var(--pk)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--bd);background:#fff;font:500 13px Archivo,system-ui,sans-serif;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;opacity:.8;margin-left:6px}
+.ghead{display:flex;flex-direction:column;gap:6px;padding-top:20px;border-top:1px solid var(--ln)}
+.ghead .r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px}
+h2{margin:0;font-weight:800;font-size:22px}
+.lead{margin:0;font-size:14px;line-height:1.5;color:var(--mut);max-width:680px}
+.flt{display:flex;flex-wrap:wrap;gap:8px}
+.list{border:1px solid var(--ln);border-radius:14px;background:#fff;overflow:hidden}
+.it{padding:16px 20px;border-top:1px solid var(--ln2)}
+.it:first-child{border-top:0}
+.row{display:grid;grid-template-columns:48px 220px minmax(0,1fr) 44px;grid-template-areas:"av who desc tick";gap:16px;align-items:start}
+.row.noav{grid-template-columns:220px minmax(0,1fr) 44px;grid-template-areas:"who desc tick"}
+.av{grid-area:av;width:48px;height:48px;border-radius:50%;background:var(--ln);overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.who{grid-area:who;display:flex;flex-direction:column;gap:2px;min-width:0}
+.who b{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.tag{font-size:11px;color:var(--pk);font-weight:500}
+.meta{font-size:11px;color:var(--mut)}
+.meta a{color:var(--mut)}
+.desc{grid-area:desc;margin:0;font-size:14px;line-height:1.5;min-width:0}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.fig{display:block;margin-top:8px;max-width:100%;max-height:140px;border-radius:8px}
+.tick{grid-area:tick;width:44px;height:44px;margin:0;padding:0;border-radius:10px;border:1.5px solid #A89CA4;background:#fff;display:flex;align-items:center;justify-content:center}
+.tick svg{display:none}
+.tick[aria-pressed=true]{background:var(--pk);border-color:var(--pk)}
+.tick[aria-pressed=true] svg{display:block}
+.tick.lock{opacity:.6}
+.cm{margin:12px 0 0 64px}
+.noav+.cm{margin-left:0}
+.cm.empty{margin-top:0}
+.cmtxt{display:block;width:100%;text-align:left;border:0;background:var(--ln2);border-radius:8px;padding:8px 12px;font:400 14px/1.5 Archivo,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--tx2)}
+button.cmtxt{cursor:text}
+.addcm{border:0;background:none;min-height:44px;padding:0 4px;font:500 13px Archivo,system-ui,sans-serif;color:var(--mut)}
+.edit label,.addform label{display:block;font-size:12px;color:var(--mut);margin-bottom:6px}
+textarea{width:100%;border:1px solid var(--bd);border-radius:10px;padding:10px;background:#fff;font:15px/1.5 Archivo,system-ui,sans-serif;resize:vertical}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.addrow{padding:12px 20px;border-top:1px solid var(--ln2)}
+.imgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.imgs .th{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;background:var(--ln)}
+.imgs .th img{width:100%;height:100%;object-fit:cover;display:block}
+.imgs .th button{position:absolute;top:0;right:0;width:32px;height:32px;border:0;background:rgba(21,17,22,.72);color:#fff;border-radius:0 0 0 10px;font-size:16px;line-height:1}
+.xim{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.xim img{max-width:200px;max-height:160px;border-radius:8px;display:block}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+dialog{border:1px solid var(--bd);border-radius:14px;padding:24px;max-width:480px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(21,17,22,.45)}
+dialog h2{font-size:20px;margin-bottom:8px}
+dialog p{margin:0 0 12px;font-size:14px}
+dialog input{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;background:#fff;font:15px Archivo,system-ui,sans-serif}
+.msg{min-height:22px;font-size:13px}
+@media (max-width:760px){
+  .top{padding:12px 16px;gap:8px 12px}
+  .brand{width:100%}
+  .nav{flex:1 1 100%;flex-wrap:nowrap;gap:4px;margin:0 -8px}
+  .nav a,.nav span{padding:10px 12px}
+  .tools{flex:1 1 100%;justify-content:space-between}
+  .prog{width:100%}
+  .wrap{padding:16px 16px 80px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:thin}
+  .chip{flex:none}
+  .row{grid-template-columns:48px minmax(0,1fr) 44px;grid-template-areas:"av who tick" "desc desc desc"}
+  .row.noav{grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"who tick" "desc desc"}
+  .it{padding:14px 16px}
+  .cm,.noav+.cm{margin-left:0}
+  .addrow{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">AFTERROCK <span>VI</span></div>
+  <nav class="nav" aria-label="Mục chính">
+    <span class="off" id="nJ" title="Sắp có">Journal</span>
+    <a class="on" href="./" aria-current="page">Checklist</a>
+    <span class="off" id="nN" title="Sắp có">News</span>
+  </nav>
+  <div class="tools">
+    <span class="ver mono" id="ver"></span>
+    <span class="st mono" id="st" role="status" aria-live="polite"></span>
+    <button type="button" class="btn" id="tokbtn" data-act="tok-open"></button>
+    <div class="lang" role="group" aria-label="Ngôn ngữ"><button type="button" data-act="lang" data-l="vi" aria-pressed="true">VI</button><button type="button" data-act="lang" data-l="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="off"><p class="sub mono">Đang tải…</p></main>
+
+<dialog id="tokdlg" aria-labelledby="tokt">
+  <h2 id="tokt">Mở khoá chỉnh sửa</h2>
+  <p id="tokp1">Dán token GitHub của bạn để tick, comment và thêm mục. Token chỉ lưu trên trình duyệt này và chỉ gửi tới api.github.com.</p>
+  <p id="tokp2">Tạo token (fine-grained): chỉ repo <b>zuilopez/afterrock26</b>, quyền <b>Contents: Read and write</b>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Tạo token ↗</a></p>
+  <label for="tokin" class="mono" style="font-size:12px;color:var(--mut)">TOKEN</label>
+  <input id="tokin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <p class="msg" id="tokmsg" role="status"></p>
+  <div class="btns">
+    <button type="button" class="btn pri" data-act="tok-save" id="toksave">Lưu và kiểm tra</button>
+    <button type="button" class="btn" data-act="tok-clear" id="tokclear">Xoá token</button>
+    <button type="button" class="btn" data-act="tok-close" id="tokclose">Đóng</button>
+  </div>
+</dialog>
+<noscript>Trang này cần JavaScript.</noscript>
+
+<script>
+(()=>{
+'use strict';
+const VERSION='v0.1';
+const REPO='zuilopez/afterrock26',BR='main',DIR='prev1/data/';
+const API='https://api.github.com/repos/'+REPO+'/contents/';
+const RAW='https://raw.githubusercontent.com/'+REPO+'/'+BR+'/';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let lang=LS.get('ar1.lang','vi')==='en'?'en':'vi';
+const T=(vi,en)=>lang==='en'?en:vi;
+
+let DATA=null,remote=norm(null),view=clone(remote),ops=[],token=LS.get('ar1.tok','');
+try{ops=JSON.parse(LS.get('ar1.ops','[]'))||[]}catch(e){ops=[]}
+const ui={g:null,f:'all',edit:null,draft:'',adding:false,addText:'',addImgs:[],busy:false,err:'',loadErr:''};
+const localImg={};
+let timer=null,saving=false;
+
+function norm(u){return{v:1,checks:(u&&u.checks)||{},notes:(u&&u.notes)||{},extra:Array.isArray(u&&u.extra)?u.extra:[]}}
+function applyOp(u,op){
+  if(op.o==='chk'){if(op.on)u.checks[op.id]=1;else delete u.checks[op.id]}
+  else if(op.o==='note'){const t=(op.text||'').trim();if(t)u.notes[op.id]=t;else delete u.notes[op.id]}
+  else if(op.o==='add'){if(!u.extra.some(x=>x.id===op.item.id))u.extra.push(op.item)}
+}
+function rebuild(){view=clone(remote);ops.forEach(op=>applyOp(view,op))}
+function pushOp(op){ops.push(op);applyOp(view,op);LS.set('ar1.ops',JSON.stringify(ops))}
+
+/* ---------- base64 / github ---------- */
+function textToB64(s){const b=new TextEncoder().encode(s);let bin='';for(let i=0;i<b.length;i+=0x8000)bin+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(bin)}
+function b64ToText(b){const bin=atob(String(b).replace(/\s/g,''));const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new TextDecoder().decode(a)}
+const hdr=()=>({Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'});
+async function ghGet(path){
+  const r=await fetch(API+path+'?ref='+BR+'&_='+Date.now(),{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+  if(r.status===404)return null;
+  if(!r.ok)throw Object.assign(new Error('GET '+r.status),{status:r.status});
+  const j=await r.json();return{text:b64ToText(j.content),sha:j.sha};
+}
+async function putImg(name,blob){
+  const content=await blobToB64(blob);
+  const r=await fetch(API+DIR+'img/'+name,{method:'PUT',headers:hdr(),body:JSON.stringify({message:'checklist: ảnh '+name,content,branch:BR})});
+  if(!r.ok)throw Object.assign(new Error('PUT img '+r.status),{status:r.status});
+}
+function blobToB64(blob){return new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(blob)})}
+async function compress(file){
+  let src,w,h;
+  try{src=await createImageBitmap(file);w=src.width;h=src.height}
+  catch(e){src=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)});w=src.naturalWidth;h=src.naturalHeight}
+  const k=Math.min(1,1280/Math.max(w,h)),cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k));
+  const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cw,ch);x.drawImage(src,0,0,cw,ch);
+  const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',0.82));
+  return{blob,url:URL.createObjectURL(blob)};
+}
+
+/* ---------- load ---------- */
+async function loadRemote(){
+  let u=null;ui.loadErr='';
+  try{
+    if(token){const g=await ghGet(DIR+'user.json');u=g?JSON.parse(g.text):null}
+    else{const r=await fetch('data/user.json?_='+Date.now());if(r.ok)u=await r.json()}
+  }catch(e){
+    ui.loadErr=e.status===401?'token':'net';
+    try{const r=await fetch('data/user.json?_='+Date.now());if(r.ok)u=await r.json()}catch(_){}
+  }
+  remote=norm(u);rebuild();
+}
+
+/* ---------- save ---------- */
+function schedule(ms){clearTimeout(timer);timer=setTimeout(flush,ms==null?2500:ms);setStatus()}
+async function flush(){
+  if(saving||!ops.length||!token){setStatus();return}
+  saving=true;ui.err='';setStatus();
+  const batch=ops.length;
+  try{
+    let done=false;
+    for(let a=0;a<4&&!done;a++){
+      const g=await ghGet(DIR+'user.json');
+      const u=norm(g?JSON.parse(g.text):null);
+      ops.slice(0,batch).forEach(op=>applyOp(u,op));
+      const body={message:'checklist: '+batch+' thay đổi',content:textToB64(JSON.stringify(u,null,1)+'\n'),branch:BR};
+      if(g)body.sha=g.sha;
+      const r=await fetch(API+DIR+'user.json',{method:'PUT',headers:hdr(),body:JSON.stringify(body)});
+      if(r.ok){remote=u;ops.splice(0,batch);LS.set('ar1.ops',JSON.stringify(ops));rebuild();done=true}
+      else if(r.status===409||r.status===422)continue;
+      else throw Object.assign(new Error('PUT '+r.status),{status:r.status});
+    }
+    if(!done)throw new Error('conflict');
+  }catch(e){ui.err=e.status===401||e.status===403?'token':'net'}
+  saving=false;setStatus();
+  if(ops.length){if(!ui.err)schedule(300);else if(ui.err==='net')schedule(15000)}
+}
+function setStatus(){
+  const el=$('#st');let t='',k='';
+  if(!token){t=T('Chỉ xem','View only')}
+  else if(saving){t=T('Đang lưu…','Saving…')}
+  else if(ui.err==='token'){t=T('Token sai hoặc hết hạn','Token invalid or expired');k='err'}
+  else if(ui.err){t=T('Lỗi lưu, sẽ thử lại','Save failed, will retry');k='err'}
+  else if(ops.length){t=T('Chưa lưu ('+ops.length+')','Unsaved ('+ops.length+')')}
+  else{t=T('Đã lưu','Saved')}
+  el.textContent=t;el.className='st mono '+k;
+  $('#tokbtn').textContent=token?T('Token','Token'):T('Mở khoá chỉnh sửa','Unlock editing');
+}
+
+/* ---------- helpers ---------- */
+const allCore=()=>DATA.groups.flatMap(g=>g.items);
+function groupOf(k){return DATA.groups.find(g=>g.k===k)}
+function listOf(g){
+  return g.items.map(it=>({id:it.id,c:it})).concat(view.extra.filter(x=>x.g===g.k).map(x=>({id:x.id,x})));
+}
+const isDone=id=>!!view.checks[id];
+function counts(g){const l=listOf(g);return{d:l.filter(e=>isDone(e.id)).length,n:l.length}}
+function totals(){let d=0,n=0;DATA.groups.forEach(g=>{const c=counts(g);d+=c.d;n+=c.n});return{d,n}}
+function revealed(d){
+  if(!d)return T('chưa rõ ngày','date unknown');
+  const s=d.length===7?d.slice(5)+'.'+d.slice(0,4):d.split('-').reverse().join('.');
+  const r=DATA.reveal[d];return s+(r?' · '+r[lang]:'');
+}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}}
+function fmtD(iso){const d=new Date(iso);if(isNaN(d))return '';return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()}
+const imgSrc=p=>localImg[p]||p;
+const okImg=p=>/^data\/img\/[\w.-]+\.jpg$/.test(p);
+
+/* ---------- render ---------- */
+const CHECK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+function cmHTML(id){
+  if(ui.edit===id)return `<div class="cm edit"><label class="mono" for="cmt">COMMENT</label><textarea id="cmt" rows="3" data-id="${esc(id)}">${esc(ui.draft)}</textarea><div class="btns"><button type="button" class="btn pri" data-act="cm-save">${T('Lưu','Save')}</button><button type="button" class="btn" data-act="cm-cancel">${T('Huỷ','Cancel')}</button></div></div>`;
+  const n=view.notes[id];
+  if(n)return `<div class="cm">`+(token?`<button type="button" class="cmtxt" data-act="cm-edit" data-id="${esc(id)}" aria-label="${T('Sửa comment','Edit comment')}">${esc(n)}</button>`:`<div class="cmtxt">${esc(n)}</div>`)+`</div>`;
+  return `<div class="cm empty"><button type="button" class="addcm" data-act="cm-edit" data-id="${esc(id)}">+ Comment</button></div>`;
+}
+function rowHTML(e){
+  const id=e.id,done=isDone(id);
+  let av='',who,desc,extra='';
+  if(e.c){
+    const it=e.c,nm=it.n[lang];
+    if(it.av)av=`<span class="av"><img src="../avatars/av_${esc(it.av)}.jpg" data-sl="${esc(it.av)}" alt="" loading="lazy"></span>`;
+    const lead=DATA.leads.includes(it.n.en)?`<span class="tag mono">${T('Nhân vật chính','Protagonist')}</span>`:'';
+    const src=it.src?`<span class="meta mono"><a href="${esc(it.src)}" target="_blank" rel="noopener" aria-label="${T('Nguồn','Source')}: ${esc(host(it.src))}">${esc(host(it.src))} ↗</a></span>`:'';
+    who=`${lead}<b>${esc(nm)}</b><span class="meta mono">${esc(revealed(it.d))}</span>${src}`;
+    desc=`<p class="desc">${esc(it.note[lang])}`+(it.im?`<img class="fig" src="../${esc(it.im)}" alt="" loading="lazy" data-rm="1">`:'')+`</p>`;
+  }else{
+    const x=e.x;
+    who=`<span class="tag mono">${T('Thêm tay','Added by hand')}</span><span class="meta mono">${esc(fmtD(x.t))}</span>`;
+    const ims=(x.imgs||[]).filter(okImg).map(p=>`<img src="${esc(imgSrc(p))}" data-p="${esc(p)}" alt="" loading="lazy">`).join('');
+    desc=`<div class="desc"><span class="pre">${esc(x.text||'')}</span>${ims?`<div class="xim">${ims}</div>`:''}</div>`;
+  }
+  const label=e.c?e.c.n[lang]:T('mục thêm tay','added item');
+  return `<article class="it" data-id="${esc(id)}"><div class="row${av?'':' noav'}">${av}<div class="who">${who}</div>${desc}<button type="button" class="tick${token?'':' lock'}" data-act="tick" data-id="${esc(id)}" aria-pressed="${done}" aria-label="${T('Đã kiểm','Checked')}: ${esc(label)}">${CHECK}</button></div>${cmHTML(id)}</article>`;
+}
+function addHTML(){
+  if(!ui.adding)return `<div class="addrow"><button type="button" class="btn dashed" data-act="add-open">+ ${T('Thêm mục','Add item')}</button></div>`;
+  return `<div class="addrow"><div class="addform"><label class="mono" for="addText">${T('NỘI DUNG','CONTENT')}</label><textarea id="addText" rows="3" placeholder="${T('Viết nội dung mục cần kiểm chứng. Dán ảnh vào đây bằng Ctrl+V.','Write the item to verify. Paste images here with Ctrl+V.')}">${esc(ui.addText)}</textarea><div class="imgs" id="addImgs"></div><div class="btns"><button type="button" class="btn" data-act="add-pick">${T('Chọn ảnh','Choose images')}</button><input type="file" id="addFile" accept="image/*" multiple hidden><button type="button" class="btn pri" data-act="add-submit" id="addGo"${ui.busy?' disabled':''}>${ui.busy?T('Đang thêm…','Adding…'):T('Thêm','Add')}</button><button type="button" class="btn" data-act="add-cancel">${T('Huỷ','Cancel')}</button></div><p class="hint" id="addHint"></p></div></div>`;
+}
+function renderChips(){
+  const box=$('#chips');if(!box)return;const sl=box.scrollLeft;
+  box.innerHTML=DATA.groups.map(g=>{const c=counts(g);return `<button type="button" class="chip" data-act="grp" data-k="${esc(g.k)}" aria-pressed="${g.k===ui.g}">${esc(g.n[lang])}<span class="n">${c.d}/${c.n}</span></button>`}).join('');
+  box.scrollLeft=sl;
+}
+function renderSum(){
+  const t=totals();
+  $('#pl').textContent=T('Đã kiểm','Checked');
+  $('#pn').textContent=t.d+' / '+t.n;
+  $('#pb').style.width=(t.n?Math.round(t.d*100/t.n):0)+'%';
+}
+function renderGroup(){
+  const g=groupOf(ui.g),c=counts(g);
+  let l=listOf(g);
+  if(ui.f==='todo')l=l.filter(e=>!isDone(e.id));else if(ui.f==='done')l=l.filter(e=>isDone(e.id));
+  $('#gname').textContent=g.n[lang];
+  $('#gcount').textContent=c.d+'/'+c.n+' '+T('đã kiểm','checked');
+  $('#glead').textContent=g.lead[lang];
+  $('#flt').innerHTML=[['all',T('Tất cả','All')],['todo',T('Chưa kiểm','Unchecked')],['done',T('Đã kiểm','Checked')]].map(f=>`<button type="button" class="chip" data-act="flt" data-f="${f[0]}" aria-pressed="${ui.f===f[0]}">${f[1]}</button>`).join('');
+  $('#list').innerHTML=(l.length?l.map(rowHTML).join(''):`<div class="addrow"><span class="sub mono">${T('Không có mục nào.','Nothing here.')}</span></div>`)+addHTML();
+  if(ui.adding)renderAddImgs();
+}
+function render(){
+  const app=$('#app');
+  if(!$('#chips')){
+    app.innerHTML=`<div class="head"><div><h1>Checklist</h1><div class="sub mono" id="sub"></div></div><div class="prog"><div class="l"><span id="pl"></span><span class="mono" id="pn"></span></div><div class="bar"><i id="pb"></i></div></div></div>
+<nav class="chips" id="chips" aria-label="Nhóm"></nav>
+<section><div class="ghead"><div class="r"><h2 id="gname"></h2><span class="sub mono" id="gcount"></span></div><p class="lead" id="glead"></p></div></section>
+<div class="flt" id="flt"></div>
+<div class="list" id="list"></div>`;
+  }
+  $('#sub').textContent=T('gameplay checklist · tin đã công bố, đối chiếu với game','gameplay checklist · announced info, checked against the game');
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-act=lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  renderSum();renderChips();renderGroup();setStatus();
+}
+function renderAddImgs(){
+  const box=$('#addImgs');if(!box)return;
+  box.innerHTML=ui.addImgs.map((m,i)=>`<span class="th"><img src="${m.url}" alt=""><button type="button" data-act="add-rm" data-i="${i}" aria-label="${T('Bỏ ảnh','Remove image')}">×</button></span>`).join('');
+}
+
+/* ---------- actions ---------- */
+function selectGroup(k,scroll){
+  if(!groupOf(k))return;ui.g=k;ui.f='all';ui.edit=null;ui.adding=false;ui.addText='';ui.addImgs=[];LS.set('ar1.g',k);
+  if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
+  renderChips();renderGroup();
+  if(scroll){const b=document.querySelector('.chip[aria-pressed=true][data-act=grp]');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center'})}
+}
+function openTok(msg){
+  const d=$('#tokdlg');$('#tokin').value='';$('#tokmsg').textContent=msg||'';
+  $('#tokt').textContent=token?T('Token GitHub','GitHub token'):T('Mở khoá chỉnh sửa','Unlock editing');
+  $('#tokclear').style.display=token?'':'none';
+  if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','');
+  $('#tokin').focus();
+}
+function closeTok(){const d=$('#tokdlg');if(d.close)d.close();else d.removeAttribute('open')}
+async function saveTok(){
+  const v=$('#tokin').value.trim();const m=$('#tokmsg');
+  if(!v){m.textContent=T('Dán token vào ô trên.','Paste the token above.');return}
+  m.textContent=T('Đang kiểm tra…','Checking…');
+  try{
+    const r=await fetch('https://api.github.com/repos/'+REPO,{headers:{Authorization:'Bearer '+v,Accept:'application/vnd.github+json'}});
+    if(r.status===401){m.textContent=T('Token sai hoặc hết hạn.','Token invalid or expired.');return}
+    if(!r.ok){m.textContent=T('Không kiểm tra được ('+r.status+').','Could not check ('+r.status+').');return}
+    const j=await r.json();
+    if(j.permissions&&!j.permissions.push){m.textContent=T('Token chưa có quyền ghi. Cần Contents: Read and write cho repo afterrock26.','Token cannot write. It needs Contents: Read and write on afterrock26.');return}
+    token=v;LS.set('ar1.tok',v);ui.err='';closeTok();await loadRemote();render();flush();
+  }catch(e){m.textContent=T('Lỗi mạng, thử lại.','Network error, try again.')}
+}
+function clearTok(){token='';LS.del('ar1.tok');closeTok();loadRemote().then(render)}
+function needTok(){if(!token){openTok(T('Cần token để chỉnh sửa.','A token is needed to edit.'));return true}return false}
+function tick(id){
+  if(needTok())return;
+  const on=!isDone(id);pushOp({o:'chk',id,on});schedule();
+  const b=document.querySelector('.tick[data-id="'+CSS.escape(id)+'"]');
+  if(ui.f==='all'&&b){b.setAttribute('aria-pressed',on);renderChips();renderSum();const g=groupOf(ui.g),c=counts(g);$('#gcount').textContent=c.d+'/'+c.n+' '+T('đã kiểm','checked')}
+  else{keepDraft();renderChips();renderSum();renderGroup()}
+}
+function keepDraft(){const t=$('#cmt');if(t)ui.draft=t.value;const a=$('#addText');if(a)ui.addText=a.value}
+function cmEdit(id){if(needTok())return;keepDraft();ui.edit=id;ui.draft=view.notes[id]||'';renderGroup();const t=$('#cmt');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
+function cmSave(){const t=$('#cmt');if(!t)return;const id=t.dataset.id,txt=t.value;ui.edit=null;ui.draft='';
+  if((view.notes[id]||'')!==txt.trim()){pushOp({o:'note',id,text:txt});schedule()}
+  renderGroup()}
+function cmCancel(){ui.edit=null;ui.draft='';renderGroup()}
+async function addFiles(files){
+  const list=[...files].filter(f=>f.type&&f.type.startsWith('image/'));if(!list.length)return;
+  const h=$('#addHint');if(h)h.textContent=T('Đang nén ảnh…','Compressing…');
+  for(const f of list){try{ui.addImgs.push(await compress(f))}catch(e){}}
+  if(h)h.textContent='';renderAddImgs();
+}
+async function submitAdd(){
+  if(needTok())return;
+  keepDraft();const text=ui.addText.trim();if(!text&&!ui.addImgs.length){const h=$('#addHint');if(h)h.textContent=T('Viết nội dung hoặc dán ảnh.','Write something or paste an image.');return}
+  ui.busy=true;const go=$('#addGo');if(go){go.disabled=true;go.textContent=T('Đang thêm…','Adding…')}
+  const id='x-'+Date.now().toString(36),paths=[];
+  try{
+    for(let i=0;i<ui.addImgs.length;i++){const name=id+'-'+(i+1)+'.jpg';await putImg(name,ui.addImgs[i].blob);const p='data/img/'+name;localImg[p]=ui.addImgs[i].url;paths.push(p)}
+  }catch(e){ui.busy=false;const h=$('#addHint');if(h)h.textContent=T('Tải ảnh lên lỗi ('+(e.status||'mạng')+'). Thử lại.','Image upload failed ('+(e.status||'network')+'). Try again.');if(go){go.disabled=false;go.textContent=T('Thêm','Add')}return}
+  pushOp({o:'add',item:{id,g:ui.g,text,imgs:paths,t:new Date().toISOString()}});
+  ui.busy=false;ui.adding=false;ui.addText='';ui.addImgs=[];renderChips();renderSum();renderGroup();schedule(300);
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  switch(a){
+    case 'grp':selectGroup(b.dataset.k,true);break;
+    case 'flt':ui.f=b.dataset.f;keepDraft();renderGroup();break;
+    case 'tick':tick(b.dataset.id);break;
+    case 'cm-edit':cmEdit(b.dataset.id);break;
+    case 'cm-save':cmSave();break;
+    case 'cm-cancel':cmCancel();break;
+    case 'add-open':if(needTok())break;keepDraft();ui.adding=true;renderGroup();{const t=$('#addText');if(t)t.focus()}break;
+    case 'add-cancel':ui.adding=false;ui.addText='';ui.addImgs=[];renderGroup();break;
+    case 'add-pick':{const f=$('#addFile');if(f)f.click()}break;
+    case 'add-rm':ui.addImgs.splice(+b.dataset.i,1);renderAddImgs();break;
+    case 'add-submit':submitAdd();break;
+    case 'lang':lang=b.dataset.l;LS.set('ar1.lang',lang);keepDraft();render();break;
+    case 'tok-open':openTok();break;
+    case 'tok-save':saveTok();break;
+    case 'tok-clear':clearTok();break;
+    case 'tok-close':closeTok();break;
+  }
+});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='addFile'){addFiles(e.target.files);e.target.value=''}});
+document.addEventListener('paste',e=>{
+  const t=e.target;if(!t||t.id!=='addText')return;
+  const files=[...(e.clipboardData&&e.clipboardData.files||[])].filter(f=>f.type.startsWith('image/'));
+  if(files.length){e.preventDefault();addFiles(files)}
+});
+document.addEventListener('keydown',e=>{
+  const t=e.target;if(!t||t.tagName!=='TEXTAREA')return;
+  if(e.key==='Escape'){if(t.id==='cmt')cmCancel();else if(t.id==='addText'){ui.adding=false;ui.addText='';ui.addImgs=[];renderGroup()}}
+  else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){if(t.id==='cmt')cmSave();else if(t.id==='addText')submitAdd()}
+});
+document.addEventListener('error',e=>{
+  const i=e.target;if(!i||i.tagName!=='IMG')return;
+  if(i.dataset.sl){if(!i.dataset.tried){i.dataset.tried='1';i.src='../artwork/characters/'+i.dataset.sl+'.jpg'}else i.style.visibility='hidden'}
+  else if(i.dataset.rm)i.remove();
+  else if(i.dataset.p&&!i.dataset.tried){i.dataset.tried='1';i.src=RAW+DIR+'img/'+i.dataset.p.split('/').pop()}
+},true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(DATA&&groupOf(k)&&k!==ui.g)selectGroup(k,true)});
+
+/* ---------- start ---------- */
+(async()=>{
+  $('#ver').textContent='preview beta '+VERSION;
+  try{
+    const r=await fetch('data/checklist.json?_='+VERSION);
+    if(!r.ok)throw new Error(r.status);
+    DATA=await r.json();
+  }catch(e){$('#app').innerHTML='<p class="sub mono">Không tải được dữ liệu Checklist.</p>';return}
+  await loadRemote();
+  if(ui.loadErr==='token')ui.err='token';
+  const k=location.hash.slice(1)||LS.get('ar1.g','');
+  ui.g=groupOf(k)?k:DATA.groups[0].k;
+  render();
+  if(token&&ops.length)schedule(500);
+})();
+})();
+</script>
+</body>
+</html>
